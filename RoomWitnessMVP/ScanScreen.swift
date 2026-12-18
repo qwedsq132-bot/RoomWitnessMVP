@@ -114,13 +114,13 @@ final class RoomScanner: NSObject, ObservableObject, RoomCaptureViewDelegate {
         guard isScanning else { return }
         isScanning = false
         isProcessing = true
-        captureView.captureSession.stop(pause: false)
+        captureView.captureSession.stop()
     }
 
     func cancel() {
         wasCancelled = true
         if isScanning {
-            captureView.captureSession.stop(pause: false)
+           captureView.captureSession.stop()
         }
         isScanning = false
         isProcessing = false
